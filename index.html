@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8f3e9">
+<title>I'm Sorry</title>
+<link rel="stylesheet" href="css/93587e5784062a3a.css">
+<style>
+/* SPCK standalone compatibility layer — preserves the original Sorry V2 look */
+:root{--cream:#f7f1ea;--ink:#6a3f4e;--soft:#8b6470;--pink:#ebc9d4}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;font-family:'Bricolage Grotesque',Arial,sans-serif;color:var(--ink)}
+body{min-height:100svh;overflow-x:hidden;background:#f8f3e9}
+#app{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:22px 14px;isolation:isolate}
+.glow{position:absolute;z-index:-3;border-radius:50%;filter:blur(10px);pointer-events:none}
+.glow.one{width:420px;height:420px;top:-120px;right:-200px;background:radial-gradient(circle,#f8efce 0%,#f8efce 40%,transparent 70%);opacity:.9}
+.glow.two{width:450px;height:450px;top:25%;left:-210px;background:radial-gradient(circle,#f6cec5 0%,#f6cec5 40%,transparent 72%);opacity:.8}
+.glow.three{width:420px;height:420px;bottom:-160px;right:-200px;background:radial-gradient(circle,#d6d3de 0%,#d6d3de 40%,transparent 70%);opacity:.9}
+.heart-deco{position:absolute;z-index:-1;pointer-events:none;opacity:.48;filter:blur(.5px);fill:currentColor;stroke:currentColor}
+.hd1{top:8%;right:16%;width:40px;color:#d8b7ed;transform:rotate(-12deg);opacity:.4}
+.hd2{top:32%;left:16%;width:28px;color:#f2a8d2;transform:rotate(8deg)}
+.hd3{bottom:18%;right:26%;width:36px;color:#f39ba8;transform:rotate(5deg)}
+.hd4{top:10%;left:20px;width:64px;color:#f39ba8;fill:none;stroke-width:2.6;transform:rotate(18deg)}
+.hd5{bottom:8%;right:-18px;width:80px;color:#f39ba8;fill:none;stroke-width:2.6;transform:rotate(-12deg);opacity:.4}
+.blur-layer{position:absolute;inset:0;z-index:-1;background:rgba(255,255,255,.1);backdrop-filter:blur(2px);pointer-events:none}
+.stage-wrap{width:100%;max-width:432px;padding:4px;animation:cardIn .55s ease both}
+@keyframes cardIn{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+.stage{width:100%;max-width:400px;margin:auto;background:var(--cream);padding:28px;border-radius:60px;box-shadow:0 18px 48px rgba(91,62,65,.17);position:relative;display:flex;flex-direction:column;align-items:center;gap:16px}
+.gif-box{height:176px;width:100%;border-radius:40px;position:relative;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;background:linear-gradient(to bottom,rgba(255,255,255,.8),#f4c9d2);box-shadow:inset 0 2px 12px rgba(255,255,255,.7),0 5px 16px rgba(135,91,105,.1)}
+.gif-box.purple{background:linear-gradient(to bottom,rgba(255,255,255,.8),#d9c6ed)}
+.gif-box .bunny{height:112px;max-width:60%;object-fit:contain;position:relative;z-index:2;filter:drop-shadow(0 7px 8px rgba(0,0,0,.18))}
+.flower{position:absolute;width:112px;bottom:8px;opacity:.6;z-index:1;pointer-events:none}.flower.left{left:-32px}.flower.right{right:48px}
+.mini-heart{position:absolute;width:36px;height:36px;top:18%;color:#f39ba8;fill:currentColor;opacity:.5}.mini-heart.left{left:26%;transform:rotate(-16deg)}.mini-heart.right{right:26%;transform:rotate(16deg)}
+.heading{font-family:'Dancing Script','Brush Script MT',cursive;font-weight:600;color:var(--ink);font-size:clamp(36px,9vw,48px);line-height:1.12;text-align:center;margin:0}
+.heading.small{font-size:clamp(30px,7vw,40px)}
+.copy{font-size:16px;line-height:1.5;text-align:center;color:#765662;margin:0;max-height:112px;overflow:auto;white-space:pre-line}
+.btn{border:0;outline:0;border-radius:999px;padding:12px 30px;background:#ebc9d4;color:#6a3f4e;font:600 16px 'Bricolage Grotesque',Arial,sans-serif;box-shadow:0 5px 0 rgba(147,91,111,.16),0 7px 18px rgba(147,91,111,.12);display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;cursor:pointer;transition:transform .18s,filter .18s}
+.btn:active{transform:scale(.96)}.btn.purple-btn{background:#dbc9eb}.btn:hover{filter:brightness(1.025)}
+.btn svg{width:18px;height:18px;fill:currentColor}
+.hidden{display:none!important}
+.things{width:100%;display:flex;flex-direction:column;gap:18px}
+.thing{height:96px;width:100%;border-radius:40px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 2px 12px rgba(255,255,255,.55),0 5px 16px rgba(135,91,105,.1);cursor:pointer;background:linear-gradient(to bottom,rgba(255,255,255,.8),#ffd5c7);padding:12px;isolation:isolate}
+.thing:nth-child(2){background:linear-gradient(to bottom,rgba(255,255,255,.8),#f7cbe2)}.thing:nth-child(3){background:linear-gradient(to bottom,rgba(255,255,255,.8),#e9d8fb)}
+.thing .cover{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transition:transform .45s ease,opacity .4s ease;background:linear-gradient(to bottom,#ffe1d8,#ffc4b0);z-index:2}
+.thing:nth-child(2) .cover{background:linear-gradient(to bottom,#fbd9ec,#f7b7d9)}.thing:nth-child(3) .cover{background:linear-gradient(to bottom,#f0e4ff,#d6b7ff)}
+.thing .cover svg{width:48px;height:48px;fill:currentColor;opacity:.7;color:#e58a7b}.thing:nth-child(2) .cover svg{color:#d95996}.thing:nth-child(3) .cover svg{color:#9d67d1}
+.thing p{margin:0;text-align:center;color:#765662;line-height:1.35;font-size:15px;max-height:48px;overflow:auto}
+.thing.open .cover{transform:translateY(-105%);opacity:0;pointer-events:none}
+.heart-pair{display:flex;justify-content:center;align-items:center;gap:28px;width:100%}
+.heart-art{width:112px;height:112px;border-radius:36px;background:linear-gradient(to bottom,rgba(255,255,255,.8),#e7d7fb);display:flex;align-items:flex-end;justify-content:center;overflow:hidden;box-shadow:0 5px 16px rgba(135,91,105,.1)}
+.heart-art:nth-child(2){background:linear-gradient(to bottom,rgba(255,255,255,.8),#ffdde6)}.heart-art img{height:82px;max-width:90%;object-fit:contain;filter:drop-shadow(0 5px 6px rgba(0,0,0,.14))}.heart-art:nth-child(2) img{transform:scaleX(-1)}
+.heart-message-area{width:100%;height:176px;margin-top:4px;border-radius:40px;background:linear-gradient(to bottom,rgba(255,255,255,.8),#f4c9d2);position:relative;display:flex;justify-content:center;box-shadow:0 5px 16px rgba(135,91,105,.1);overflow:visible}
+.tap-hint{margin-top:28px;opacity:.7;font-size:14px;display:flex;align-items:center;gap:7px}
+.letter-card{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:calc(100% - 20px);max-height:0;overflow:hidden;background:#fff5f7;border-radius:36px 36px 28px 28px;text-align:center;padding:0 20px;box-shadow:0 8px 30px rgba(0,0,0,.12);cursor:pointer;transition:max-height .65s ease,padding .5s ease;z-index:5}
+.letter-card.open{max-height:460px;padding:28px 20px 30px;overflow:auto}
+.letter-card .heading{font-size:clamp(42px,10vw,58px);margin:0 0 16px}.letter-card p{white-space:pre-line;line-height:1.55;margin:0;color:#765662;font-size:15px}
+@media(min-width:600px){.stage{padding:30px}.gif-box{height:208px}.gif-box .bunny{height:128px}.copy{font-size:17px}.thing{height:112px}.heart-art{width:136px;height:136px}.heart-art img{height:96px}.heart-message-area{height:192px}}
+@media(max-width:360px){#app{padding:12px 8px}.stage{padding:22px;border-radius:46px;gap:14px}.gif-box{height:160px;border-radius:34px}.flower{width:96px}.heart-pair{gap:14px}.heart-art{width:100px;height:100px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Final letter readability: clear line groups, same original colors and typography */
+.letter-card .letter-body{max-width:340px;margin:0 auto;text-align:left}
+.letter-card .letter-body p{margin:0 0 11px;line-height:1.55;white-space:normal}
+.letter-card .letter-body p:last-child{margin-bottom:0}
+.letter-card.open{max-height:min(72svh,620px);overflow:auto}
+
+</style>
+</head>
+<body>
+<div id="app">
+ <div class="glow one"></div><div class="glow two"></div><div class="glow three"></div>
+ <svg class="heart-deco hd1" viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.59-3.68.56.56 0 0 0 .82 0A5.5 5.5 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.49 5.31a2 2 0 0 1-3 .02L5 15c-1.5-1.5-3-3.2-3-5.5Z"/></svg>
+ <svg class="heart-deco hd2" viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.59-3.68.56.56 0 0 0 .82 0A5.5 5.5 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.49 5.31a2 2 0 0 1-3 .02L5 15c-1.5-1.5-3-3.2-3-5.5Z"/></svg>
+ <svg class="heart-deco hd3" viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.59-3.68.56.56 0 0 0 .82 0A5.5 5.5 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.49 5.31a2 2 0 0 1-3 .02L5 15c-1.5-1.5-3-3.2-3-5.5Z"/></svg>
+ <svg class="heart-deco hd4" viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.59-3.68.56.56 0 0 0 .82 0A5.5 5.5 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.49 5.31a2 2 0 0 1-3 .02L5 15c-1.5-1.5-3-3.2-3-5.5Z"/></svg>
+ <svg class="heart-deco hd5" viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.59-3.68.56.56 0 0 0 .82 0A5.5 5.5 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.49 5.31a2 2 0 0 1-3 .02L5 15c-1.5-1.5-3-3.2-3-5.5Z"/></svg>
+ <div class="blur-layer"></div>
+ <main class="stage-wrap" id="stageWrap">
+  <section class="stage" id="opening">
+   <div class="gif-box">
+    <svg class="mini-heart left" viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.59-3.68.56.56 0 0 0 .82 0A5.5 5.5 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.49 5.31a2 2 0 0 1-3 .02L5 15c-1.5-1.5-3-3.2-3-5.5Z"/></svg>
+    <svg class="mini-heart right" viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.59-3.68.56.56 0 0 0 .82 0A5.5 5.5 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.49 5.31a2 2 0 0 1-3 .02L5 15c-1.5-1.5-3-3.2-3-5.5Z"/></svg>
+    <img class="flower left" src="images/flower.gif" alt="flower"><img class="flower right" src="images/flower.gif" alt="flower">
+    <img class="bunny" src="images/first.gif" alt="sad bunny">
+   </div>
+   <div><h1 class="heading">Hey Khushi :)</h1><p class="copy">I'm Sahil,<br>Time ho to please mera msg dekhlo thoda</p></div>
+   <button class="btn" id="continueBtn">Continue <svg viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.59-3.68.56.56 0 0 0 .82 0A5.5 5.5 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.49 5.31a2 2 0 0 1-3 .02L5 15c-1.5-1.5-3-3.2-3-5.5Z"/></svg></button>
+  </section>
+  <section class="stage hidden" id="hurt">
+   <div class="gif-box purple">
+    <svg class="mini-heart left" viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.59-3.68.56.56 0 0 0 .82 0A5.5 5.5 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.49 5.31a2 2 0 0 1-3 .02L5 15c-1.5-1.5-3-3.2-3-5.5Z"/></svg>
+    <img class="bunny" src="images/first.gif" alt="sad bunny">
+   </div>
+   <p class="copy">I know I hurt you... and I’ve been feeling bad about it.</p>
+   <button class="btn purple-btn" id="nextBtn">Next <span aria-hidden="true">➜</span></button>
+  </section>
+  <section class="stage hidden" id="things">
+   <h2 class="heading small">Mai kuchh baate hai jo kehna chahta...</h2><p class="copy" style="font-size:14px;opacity:.7;margin-top:-8px">Tap each one</p>
+   <div class="things">
+    <div class="thing"><div class="cover"><svg viewBox="0 0 24 24"><path d="M12 21s-8-4.6-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.4-8 11-8 11Z"/></svg></div><p>So, Tumhara Answer Naa Hai 😩</p></div>
+    <div class="thing"><div class="cover"><svg viewBox="0 0 24 24"><path d="M12 21s-8-4.6-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.4-8 11-8 11Z"/></svg></div><p>To ab ham khatm kar rahe tumhare pichhe padna 😣</p></div>
+    <div class="thing"><div class="cover"><svg viewBox="0 0 24 24"><path d="M12 21s-8-4.6-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.4-8 11-8 11Z"/></svg></div><p>Tumhare liye jitni bhi feeling khatm kar raha 🥹</p></div>
+   </div>
+   <button class="btn" id="myMessageBtn">Continue <span aria-hidden="true">➜</span></button>
+  </section>
+  <section class="stage hidden" id="heartStage">
+   <h2 class="heading">From my heart...</h2>
+   <div class="heart-pair"><div class="heart-art"><img src="images/first.gif" alt="bunny holding heart"></div></div>
+   <div class="heart-message-area"><p class="tap-hint">↓　Tap to see message　↓</p>
+    <div class="letter-card" id="letterCard"><h2 class="heading">I'm Sorry</h2><p><div class="letter-body"><p>Khushi thi tum meri, 💓🥹 par ab Khushi sirf naam hai,</p><p>Mere dil ka vo hissa ab bilkul khaali pada hai.</p><p>Tumne mana kar diya, maine samajh liya,</p><p>Ab na peeche aaunga, na baar-baar message karunga.</p><p>Feelings khatam, umeed nahi — bas dost aur classmates hain hum,</p><p>Meri taraf se tumhe koi pareshani nahi hogi.</p></div></p></div>
+   </div>
+  </section>
+ </main>
+</div>
+<script>
+/* All navigation is local vanilla JavaScript; no Next.js, React, CDN or server needed. */
+(function(){
+ 'use strict';
+ const ids=['opening','hurt','things','heartStage'];
+ let current=0;
+ const wrap=document.getElementById('stageWrap');
+ function show(index){
+  current=Math.max(0,Math.min(ids.length-1,index));
+  ids.forEach((id,i)=>document.getElementById(id).classList.toggle('hidden',i!==current));
+  wrap.style.animation='none'; void wrap.offsetWidth; wrap.style.animation='cardIn .55s ease both';
+  const letter=document.getElementById('letterCard'); if(letter) letter.classList.remove('open');
+ }
+ document.getElementById('continueBtn').addEventListener('click',()=>show(1));
+ document.getElementById('nextBtn').addEventListener('click',()=>show(2));
+ document.getElementById('myMessageBtn').addEventListener('click',()=>show(3));
+ document.querySelectorAll('.thing').forEach(item=>item.addEventListener('click',()=>item.classList.toggle('open')));
+ const heartArea=document.querySelector('.heart-message-area');
+ const letter=document.getElementById('letterCard');
+ const tapHint=document.querySelector('.tap-hint');
+ function toggleLetter(){letter.classList.toggle('open');if(tapHint)tapHint.textContent=letter.classList.contains('open')?'Tap again to close':'↓　Tap to see message　↓';}
+ heartArea.addEventListener('click',toggleLetter);
+ heartArea.setAttribute('role','button');
+ heartArea.setAttribute('tabindex','0');
+ heartArea.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleLetter();}});
+ // Keep the opening card visible immediately, including in SPCK's local preview.
+ show(0);
+})();
+</script>
+</body>
+</html>
