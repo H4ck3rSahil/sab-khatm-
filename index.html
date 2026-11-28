@@ -68,6 +68,7 @@ body{min-height:100svh;overflow-x:hidden;background:#f8f3e9}
 </style>
 </head>
 <body>
+<audio id="bgMusic" src="./song.mp3" loop preload="auto"></audio>
 <div id="app">
  <div class="glow one"></div><div class="glow two"></div><div class="glow three"></div>
  <svg class="heart-deco hd1" viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.59-3.68.56.56 0 0 0 .82 0A5.5 5.5 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.49 5.31a2 2 0 0 1-3 .02L5 15c-1.5-1.5-3-3.2-3-5.5Z"/></svg>
@@ -126,7 +127,15 @@ body{min-height:100svh;overflow-x:hidden;background:#f8f3e9}
   wrap.style.animation='none'; void wrap.offsetWidth; wrap.style.animation='cardIn .55s ease both';
   const letter=document.getElementById('letterCard'); if(letter) letter.classList.remove('open');
  }
- document.getElementById('continueBtn').addEventListener('click',()=>show(1));
+ document.getElementById('continueBtn').addEventListener('click',()=>{
+   show(1);
+   const bgMusic = document.getElementById('bgMusic');
+   if (bgMusic) {
+    bgMusic.play().catch((error) => {
+     console.log('Could not play song.mp3:', error);
+    });
+   }
+  });
  document.getElementById('nextBtn').addEventListener('click',()=>show(2));
  document.getElementById('myMessageBtn').addEventListener('click',()=>show(3));
  document.querySelectorAll('.thing').forEach(item=>item.addEventListener('click',()=>item.classList.toggle('open')));
